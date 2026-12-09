@@ -138,14 +138,18 @@
       padding: 10px 30px 30px;
     }
 
+    /* tables */
+    table {
+      font-family: Arial, sans-serif;
+      border-collapse: collapse;
+    }
+
     /* table of contents card */
     .toc {
       width: 70%;
       margin: 0 auto 25px;
-      border-collapse: collapse;
       border-radius: 8px;
       overflow: hidden;
-      font-family: Arial, sans-serif;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
     }
 
@@ -164,11 +168,9 @@
       padding: 14px 16px;
     }
 
-    /* data table (Table 1) */
+    /* data tables (Tables 1 to 5) */
     .data-table {
-      width: 70%;
-      border-collapse: collapse;
-      font-family: Arial, sans-serif;
+      width: 85%;
       margin-bottom: 20px;
     }
 
@@ -187,6 +189,15 @@
       background: var(--toc-row);
     }
 
+    .caption {
+      margin-bottom: 6px;
+    }
+
+    .fig-caption {
+      margin: 4px 0 24px;
+      font-size: 14px;
+    }
+
     /* indented paragraph */
     p.ex1 {
       margin-left: 250px;
@@ -195,6 +206,8 @@
     /* let long lines in the paper wrap */
     pre {
       white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 16px;
       font-weight: bold;
     }
 
@@ -273,8 +286,11 @@
   characterised by rapid hardware iteration, with vehicles built, flown and modified in short cycles,
   compared with the longer design-then-build approach used in many traditional launch programmes.
   We further consider the tower catches of the Super Heavy booster achieved since October 2024 and the
-  planned first tower catch of the Starship upper stage, and discuss their role in reducing launch costs
-  compared with expendable launch vehicles. Our results show that...We conclude that...
+  first tower catch of a Starship upper stage on Flight 15 in November 2026, and discuss their role in reducing
+  launch costs compared with expendable launch vehicles. Our results show that the booster was caught on three
+  of the four attempts on Flights 5 to 8, but that none of the four V3 boosters flown since May 2026 has been
+  recovered, while Ship 42 was caught on its first attempt. We conclude that tower catches have now been shown
+  for both stages, but that routine reuse still depends on a reliable V3 booster return.
   </pre>
   <hr>
   <h3 id="Abstract">Abstract</h3>
@@ -283,15 +299,7 @@
   <!-- introduction -->
   <p class="ex1">
   <pre id="Introduction_InText">
-  Starship (SpaceX, 2024) is a two-stage launch system made up of the Super Heavy booster and the
-  Starship upper stage, both built from stainless steel and powered by Raptor engines that burn liquid
-  methane and liquid oxygen. The system is designed to be fully and rapidly reusable, with the long-term
-  aim of carrying crew and cargo to Earth orbit, the Moon and Mars. In 2021 NASA selected a Starship
-  variant as the Human Landing System for the Artemis programme (NASA, 2024), which gave the vehicle
-  a role in lunar exploration as well as in commercial launch. Unlike many earlier programmes,
-  development has been carried out through repeated integrated flight tests, in which each flight
-  provides data that is used to modify the next vehicle. The progress of these tests is discussed in
-  the next section.
+  Starship (SpaceX, 2024) is a two-stage launch system made up of the Super Heavy booster and the Starship upper stage, both built from stainless steel and powered by Raptor engines that burn liquid methane and liquid oxygen. The system is designed to be fully and rapidly reusable, with the long-term aim of carrying crew and cargo to Earth orbit, the Moon and Mars. In 2021 NASA selected a Starship variant as the Human Landing System for the Artemis programme (NASA, 2024), which gave the vehicle a role in lunar exploration as well as in commercial launch. Unlike many earlier programmes, development has been carried out through repeated integrated flight tests, in which each flight provides data that is used to modify the next vehicle. By 13 November 2026 Starship had launched 15 times and the project had cost more than US$15 billion (<a href="https://en.wikipedia.org/wiki/SpaceX_Starship">Wikipedia, 2026</a>). This paper reviews how the programme has evolved, from the first catch of a Super Heavy booster in October 2024 to the first catch of a Starship upper stage on Flight 15 in November 2026. The next section describes the flight tests, summarises them in tables and charts, and discusses what they mean for reuse.
   </pre>
   <hr>
   <h3 id="Introduction">Introduction</h3>
@@ -300,6 +308,7 @@
   <!-- analysis and discussion -->
   <hr>
   <h3 id="Analysis-and-discussion">Analysis and discussion</h3>
+
   <p id="Analysis_InText1">
   Starship development progress is the subject of much public documentation such as
   <a href="https://www.spacex.com/vehicles/starship/">SpaceX (2024).</a>
@@ -308,73 +317,251 @@
   orbital-class booster
   (<a href="https://www.space.com/spacex-starship-flight-5-launch-super-heavy-booster-catch-success-video">Space.com, 2024</a>).
   On Flight 6 the catch was aborted after a tower health check failed, so the booster splashed down in the
-  Gulf of Mexico instead. The catch was then repeated on Flight 7 (January 2025) and Flight 8 (March 2025),
+  Gulf of Mexico instead (<a href="https://en.wikipedia.org/wiki/Starship_flight_test_6">Wikipedia, 2026</a>). The catch was then repeated on Flight 7 (January 2025) and Flight 8 (March 2025),
   giving three successful booster catches in four attempts
   (<a href="https://nextspaceflight.com/starship/">Next Spaceflight, 2026</a>).
-  The programme later moved to the third-generation "V3" vehicle, first flown on Flight 12 in May 2026.
-  Flight 14 on 28 September 2026 was the first Starship flight to reach orbit, deploying 26 Starlink V3
-  satellites while the V3 booster made a soft splashdown
-  (<a href="https://www.cnbc.com/2026/09/28/spacex-prepares-to-send-starship-rocket-to-orbit-for-first-time.html">CNBC, 2026</a>).
+  Table 1 lists these outcomes together with the later flights, and Figure 2 shows how the catches accumulated.
   </p>
 
-  <p>
-  Table 1: Super Heavy booster outcomes on selected Starship integrated flight tests
+  <p class="caption">
+  Table 1: Super Heavy booster recovery results on selected integrated flight tests, Flights 5 to 15
   </p>
 
   <table class="data-table">
     <tr>
-      <th>Integrated flight test</th>
-      <th>Date</th>
-      <th>Booster outcome</th>
+      <th>Flight</th>
+      <th>Launch date</th>
+      <th>Vehicle generation</th>
+      <th>Booster</th>
+      <th>Booster result</th>
     </tr>
     <tr>
       <td>Flight 5</td>
       <td>13 Oct 2024</td>
-      <td>Caught by tower (first catch)</td>
+      <td>Block 1</td>
+      <td>Booster 12</td>
+      <td>Caught by tower (first booster catch)</td>
     </tr>
     <tr>
       <td>Flight 6</td>
       <td>19 Nov 2024</td>
-      <td>Catch aborted, Gulf splashdown</td>
+      <td>Block 1</td>
+      <td>Booster 13</td>
+      <td>Catch called off; controlled landing in the Gulf of Mexico</td>
     </tr>
     <tr>
       <td>Flight 7</td>
       <td>16 Jan 2025</td>
+      <td>Block 2</td>
+      <td>Booster 14</td>
       <td>Caught by tower</td>
     </tr>
     <tr>
       <td>Flight 8</td>
       <td>6 Mar 2025</td>
+      <td>Block 2</td>
+      <td>Booster 15</td>
       <td>Caught by tower</td>
     </tr>
     <tr>
       <td>Flight 12</td>
       <td>22 May 2026</td>
-      <td>Hard Gulf splashdown (first V3)</td>
+      <td>Block 3 (V3)</td>
+      <td>Booster 19</td>
+      <td>Hard Gulf splashdown after engine failures (first V3 flight)</td>
     </tr>
     <tr>
       <td>Flight 13</td>
       <td>24 Jul 2026</td>
-      <td>Hard Gulf splashdown</td>
+      <td>Block 3 (V3)</td>
+      <td>Booster 20</td>
+      <td>Hard Gulf splashdown; landing-burn engine relight failed</td>
     </tr>
     <tr>
       <td>Flight 14</td>
       <td>28 Sep 2026</td>
-      <td>Soft splashdown</td>
+      <td>Block 3 (V3)</td>
+      <td>Booster 21</td>
+      <td>Soft splashdown in the Gulf of Mexico</td>
+    </tr>
+    <tr>
+      <td>Flight 15</td>
+      <td>13 Nov 2026</td>
+      <td>Block 3 (V3)</td>
+      <td>Booster 22</td>
+      <td>Catch aborted; lost offshore (first V3 catch attempt)</td>
+    </tr>
+  </table>
+  <p class="fig-caption">Sources: NASASpaceflight (2024); Wikipedia (2026) flight test pages; Fortune (2026); Aviation Week (2026); Space.com (2026); Space Q (2026).</p>
+
+  <p class="caption">
+  Table 2: Starship upper stage (Ship) results on the same flights
+  </p>
+
+  <table class="data-table">
+    <tr>
+      <th>Flight</th>
+      <th>Ship</th>
+      <th>Ship result</th>
+    </tr>
+    <tr>
+      <td>Flight 5</td>
+      <td>Ship 30</td>
+      <td>Controlled splashdown in the Indian Ocean</td>
+    </tr>
+    <tr>
+      <td>Flight 6</td>
+      <td>Ship 31</td>
+      <td>Controlled splashdown in the Indian Ocean</td>
+    </tr>
+    <tr>
+      <td>Flight 7</td>
+      <td>Ship 33</td>
+      <td>Lost during ascent after a propellant leak; debris fell over the Caribbean</td>
+    </tr>
+    <tr>
+      <td>Flight 8</td>
+      <td>Ship 34</td>
+      <td>Lost during ascent after engines shut down early; broke up over Florida and the Bahamas</td>
+    </tr>
+    <tr>
+      <td>Flight 12</td>
+      <td>Ship 39</td>
+      <td>Mostly successful; splashed down in the Indian Ocean as planned</td>
+    </tr>
+    <tr>
+      <td>Flight 13</td>
+      <td>Ship 40</td>
+      <td>Deployed Starlink V3 satellites on a suborbital path; softest splashdown yet, intact in the Indian Ocean</td>
+    </tr>
+    <tr>
+      <td>Flight 14</td>
+      <td>Ship 41</td>
+      <td>First Starship to reach orbit; deployed 26 Starlink V3 satellites; flight cut short, splashdown at sea</td>
+    </tr>
+    <tr>
+      <td>Flight 15</td>
+      <td>Ship 42</td>
+      <td>Reached orbit and made about 14 orbits; first Ship caught by the tower</td>
+    </tr>
+  </table>
+  <p class="fig-caption">Sources: Wikipedia (2026) flight test pages; NASASpaceflight (2024); Aviation Week (2026); Space.com (2026); EarthSky (2026); Space Q (2026).</p>
+
+  <p id="Analysis_InText2">
+  From Flight 12 in May 2026 the programme moved to the third-generation "V3" vehicle, also called Block 3.
+  By 13 November 2026 the 15 flights divided into six Block 1 flights, five Block 2 flights and four Block 3 flights,
+  with 10 successful flights and five failures overall
+  (<a href="https://en.wikipedia.org/wiki/SpaceX_Starship">Wikipedia, 2026</a>), as Table 3 shows.
+  The first three V3 boosters were not caught: Flights 12 and 13 ended in hard Gulf splashdowns, and Flight 14 on
+  28 September 2026 ended in a soft splashdown. Flight 14 was the first Starship flight to reach orbit, deploying
+  26 Starlink V3 satellites
+  (<a href="https://www.cnbc.com/2026/09/28/spacex-prepares-to-send-starship-rocket-to-orbit-for-first-time.html">CNBC, 2026</a>).
+  Splashing boosters down in 2026 after catching them in 2025 is best read as the cost of introducing a redesigned vehicle
+  with new Raptor 3 engines.
+  </p>
+
+  <p class="caption">
+  Table 3: Number of Starship flights by vehicle generation, as of 13 November 2026
+  </p>
+
+  <table class="data-table">
+    <tr>
+      <th>Vehicle generation</th>
+      <th>Flights</th>
+      <th>Integrated flight tests</th>
+    </tr>
+    <tr>
+      <td>Block 1</td>
+      <td>6</td>
+      <td>Flights 1 to 6</td>
+    </tr>
+    <tr>
+      <td>Block 2</td>
+      <td>5</td>
+      <td>Flights 7 to 11</td>
+    </tr>
+    <tr>
+      <td>Block 3 (V3)</td>
+      <td>4</td>
+      <td>Flights 12 to 15</td>
+    </tr>
+    <tr>
+      <td>Total</td>
+      <td>15</td>
+      <td>10 successful, 5 failures</td>
     </tr>
   </table>
 
-  <p id="Analysis_InText2">
-  The upper stage, called Ship, has never been caught. It returns from orbit much faster than the booster,
-  and every Ship so far has ended its flight with an ocean splashdown. SpaceX has announced that Flight 15,
-  targeted for November 2026, will attempt to catch both the Super Heavy booster and Ship 42 with the
-  tower arms at Starbase, which would be the first full recovery of an orbital launch vehicle
+  <p class="fig-caption">Source: Wikipedia (2026), SpaceX Starship.</p>
+
+  <p id="Analysis_InText3">
+  The upper stage, called Ship, had never been caught before Flight 15. It returns from orbit much faster than the booster,
+  and the earlier Ships that completed their flights ended with ocean splashdowns. SpaceX announced that Flight 15 would attempt to catch both
+  the Super Heavy booster and Ship 42 with the tower arms at Starbase
   (<a href="https://www.engadget.com/2292685/heres-how-spacex-plans-to-catch-starships-upper-stage-for-the-first-time/">Engadget, 2026</a>).
-  Ship 42 has already been lifted into a simulated catch position on the tower, and SpaceX has described
-  success as more likely than not, although the exact date and regulatory approval were still being
-  finalised at the time of writing. If the attempt works, the next goals are to fly a recovered Ship a
-  second time and to complete an in-orbit propellant transfer demonstration, both planned for early 2027
-  (<a href="https://northeasttimes.com/2026/10/21/spacex-plans-to-catch-both-starship-stages-on-its-next-flight/">Northeast Times, 2026</a>).
+  The flight launched on Friday 13 November 2026 and was the first attempt to catch both halves of the vehicle on one flight
+  (<a href="https://the-gadgeteer.com/2026/11/15/spacex-caught-a-starship-coming-home-from-orbit/">The Gadgeteer, 2026</a>).
+  Ship 42 reached orbit, released 26 V3 Starlink satellites and circled the Earth about 14 times. On Saturday 14 November, about 22.5 hours
+  after liftoff, Ship 42 returned to Starbase and was caught by the tower arms, the first catch of a Starship upper stage
+  (<a href="https://spaceq.ca/starship-flight-15-ship-catch-booster-lost/">Space Q, 2026</a>). Table 2 lists the Ship results and Table 4 summarises Flight 15.
+  </p>
+
+  <p class="caption">
+  Table 4: Flight 15 mission summary (launched 13 November 2026)
+  </p>
+
+  <table class="data-table">
+    <tr>
+      <th>Item</th>
+      <th>Detail</th>
+    </tr>
+    <tr>
+      <td>Launch</td>
+      <td>Friday 13 Nov 2026, Starbase, Texas</td>
+    </tr>
+    <tr>
+      <td>Vehicles</td>
+      <td>Super Heavy Booster 22 and Ship 42</td>
+    </tr>
+    <tr>
+      <td>Payload</td>
+      <td>26 Starlink V3 satellites, three of them carrying cameras to photograph the ship's heat shield</td>
+    </tr>
+    <tr>
+      <td>Time in orbit</td>
+      <td>About 14 orbits, around 22.5 hours</td>
+    </tr>
+    <tr>
+      <td>Ship outcome</td>
+      <td>Caught by the tower arms on Saturday 14 Nov 2026, the first catch of a Starship upper stage</td>
+    </tr>
+    <tr>
+      <td>Booster outcome</td>
+      <td>Catch aborted after the boostback burn ended early; flight termination system activated before impact</td>
+    </tr>
+  </table>
+
+  <p class="fig-caption">Sources: Space Q (2026); The Gadgeteer (2026).</p>
+
+  <p id="Analysis_InText4">
+  The booster half of the plan failed. Booster 22 lit all 33 Raptor 3 engines at liftoff, but one outer-ring engine was out for the
+  boostback burn. The booster's automated systems called off the catch, and its flight termination system activated just before it hit the sea.
+  SpaceX first cited a guidance problem but later said the booster was not in the position needed for a catch. SpaceX's Kate Tice said early indications were that the boostback burn ended early because of a low fuel mass alarm, with the
+  root cause still under investigation, and Elon Musk wrote that slight underperformance of the engines was the reason
+  (<a href="https://spaceq.ca/starship-flight-15-ship-catch-booster-lost/">Space Q, 2026</a>).
+  The result is that all four V3 boosters flown so far, carrying 132 Raptor 3 engines between them, have been lost.
+  </p>
+
+  <p id="Analysis_InText5">
+  The flights show a programme that advances by iteration rather than by a single design review. Each flight tests a
+  changed vehicle, accepts the loss of hardware, and feeds the data into the next build.
+  Figure 2 shows that booster catches stayed at three after Flight 8 while the number of flights kept rising, and Figure 3 shows that
+  catches are still the most common single outcome, with three of the eight flights in Table 1. Flight 15 does not change that count,
+  because the booster catch was aborted, but it adds a new kind of success on the ship side. Table 1 is a selection of flights, so these counts are not a measure of reliability.
+  </p>
+
+  <p id="Analysis_InText6">
+  The usual argument for reuse comes from the rocket equation below. A stage that carries a heat shield and landing propellant gives up some payload, but the hardware is not thrown away, so the cost of each flight can fall if stages are flown again quickly.
   </p>
 
   <p>
@@ -396,11 +583,14 @@
   </math>
   </p>
 
-  <!-- charts (Google Charts) - all data comes from Table 1 above -->
+  <!-- charts (Google Charts) -->
   <div class="chart-box">
   <div id="pie_div" style="width: 600px; height: 400px;"></div>
+  <p class="fig-caption">Figure 1: Starship flights by vehicle generation (Table 3)</p>
   <div id="line_div" style="width: 800px; height: 450px;"></div>
+  <p class="fig-caption">Figure 2: Cumulative flights and booster catches (Table 1)</p>
   <div id="column_div" style="width: 800px; height: 450px;"></div>
+  <p class="fig-caption">Figure 3: Super Heavy booster outcomes (Table 1)</p>
   </div>
 
   <script type="text/javascript">
@@ -435,24 +625,26 @@
       drawColumnChart();
     }
 
-    // Pie chart: share of the flights in Table 1 flown before and after the V3 vehicle
+    // Pie chart: Starship flights by vehicle generation (Table 3)
     function drawPieChart() {
       var data = google.visualization.arrayToDataTable([
         ['Vehicle generation', 'Flights'],
-        ['Before V3 (Flights 5-8)', 4],
-        ['V3 (Flights 12-14)', 3]
+        ['Block 1 (Flights 1-6)', 6],
+        ['Block 2 (Flights 7-11)', 5],
+        ['Block 3 / V3 (Flights 12-15)', 4]
       ]);
       var options = {
-        title: 'Starship Flights in Table 1 by Vehicle Generation'
+        title: 'Starship Flights by Vehicle Generation',
+        colors: ['#3366cc', '#ff9900', '#109618']
       };
       new google.visualization.PieChart(document.getElementById('pie_div')).draw(data, chartTheme(options));
     }
 
-    // Line chart: running total of flights and of successful booster catches
+    // Line chart: running total of flights and of successful booster catches (Table 1)
     function drawLineChart() {
       var data = new google.visualization.DataTable();
       data.addColumn('string', 'Flight');
-      data.addColumn('number', 'Flights flown (cumulative)');
+      data.addColumn('number', 'Flights in Table 1 (cumulative)');
       data.addColumn('number', 'Booster catches (cumulative)');
       data.addRows([
         ['Flight 5',  1, 1],
@@ -461,10 +653,11 @@
         ['Flight 8',  4, 3],
         ['Flight 12', 5, 3],
         ['Flight 13', 6, 3],
-        ['Flight 14', 7, 3]
+        ['Flight 14', 7, 3],
+        ['Flight 15', 8, 3]
       ]);
       var options = {
-        title: 'Cumulative Flights and Booster Catches (Table 1)',
+        title: 'Cumulative Flights and Booster Catches',
         hAxis: { title: 'Integrated flight test' },
         vAxis: { title: 'Cumulative count', minValue: 0 },
         colors: ['#3366cc', '#dc3912'],
@@ -473,11 +666,11 @@
       new google.visualization.LineChart(document.getElementById('line_div')).draw(data, chartTheme(options));
     }
 
-    // Column chart: Super Heavy booster outcomes, each column a different colour
+    // Column chart: Super Heavy booster outcomes (Table 1), each column a different colour
     function drawColumnChart() {
-      var outcomes = ['Caught by tower', 'Hard Gulf splashdown', 'Catch aborted, Gulf splashdown', 'Soft splashdown'];
-      var counts   = [3, 2, 1, 1];
-      var colours  = ['#109618', '#dc3912', '#ff9900', '#3366cc'];
+      var outcomes = ['Caught by tower', 'Catch aborted', 'Hard Gulf splashdown', 'Soft splashdown'];
+      var counts   = [3, 2, 2, 1];
+      var colours  = ['#109618', '#ff9900', '#dc3912', '#3366cc'];
 
       // One series per outcome, with a value only in its own row,
       // so every column gets its own colour.
@@ -495,7 +688,7 @@
       }
 
       var options = {
-        title: 'Super Heavy Booster Outcomes (Table 1)',
+        title: 'Super Heavy Booster Outcomes',
         hAxis: { title: 'Booster outcome' },
         vAxis: { title: 'Number of flights', minValue: 0 },
         colors: colours,
@@ -506,29 +699,105 @@
     }
   </script>
 
+  <p id="Analysis_InText7">
+  Several next steps depend on what the programme does after Flight 15, as Table 5 shows. SpaceX expects its Starship tower at Launch
+  Complex 39A in Florida to be ready later in November 2026 and expects to launch from Florida in the very near future
+  (<a href="https://spaceq.ca/starship-flight-15-ship-catch-booster-lost/">Space Q, 2026</a>).
+  The goals of flying a recovered Ship a second time and of completing an in-orbit propellant transfer demonstration were planned for early 2027
+  (<a href="https://northeasttimes.com/2026/10/21/spacex-plans-to-catch-both-starship-stages-on-its-next-flight/">Northeast Times, 2026</a>).
+  In conclusion, Flight 15 was a partial success: the tower has now caught both a booster and a ship, but the V3 booster still has to be recovered
+  before the full reuse that Starship was designed for can be shown.
+  </p>
+
+  <p class="caption">
+  Table 5: Planned next steps for the Starship programme
+  </p>
+
+  <table class="data-table">
+    <tr>
+      <th>Milestone</th>
+      <th>Expected timing</th>
+      <th>Source</th>
+    </tr>
+    <tr>
+      <td>Starship tower at Launch Complex 39A, Florida, ready</td>
+      <td>Later in November 2026</td>
+      <td>Space Q (2026)</td>
+    </tr>
+    <tr>
+      <td>First Starship launch from Florida</td>
+      <td>"The very near future"</td>
+      <td>Space Q (2026)</td>
+    </tr>
+    <tr>
+      <td>Second flight of a recovered Ship</td>
+      <td>Early 2027</td>
+      <td>Northeast Times (2026)</td>
+    </tr>
+    <tr>
+      <td>In-orbit propellant transfer demonstration</td>
+      <td>Early 2027</td>
+      <td>Northeast Times (2026)</td>
+    </tr>
+  </table>
+
   <hr>
 
   <!-- references -->
   <h3 id="References">References</h3>
   <p>
   <pre>
+  Aviation Week (2026), Gallery: SpaceX turns corner with Starship Flight 13.
+  Available at: https://aviationweek.com/space/launch-vehicles-propulsion/gallery-spacex-turns-corner-starship-flight-13
+
   CNBC (2026), SpaceX launches its massive Starship rocket into orbit for the first time.
   Available at: https://www.cnbc.com/2026/09/28/spacex-prepares-to-send-starship-rocket-to-orbit-for-first-time.html
+
+  EarthSky (2026), Starship reaches Earth's orbit for 1st time.
+  Available at: https://earthsky.org/?p=559435
 
   Engadget (2026), Here's how SpaceX plans to catch Starship's upper stage for the first time.
   Available at: https://www.engadget.com/2292685/heres-how-spacex-plans-to-catch-starships-upper-stage-for-the-first-time/
 
+  Fortune / Associated Press (2026), SpaceX Starship V3 launch, Starlink satellites, reentry and splashdown in the Indian Ocean.
+  Available at: https://www.fortune.com/2026/07/25/spacex-starship-v3-launch-starlink-satellites-best-reentry-splashdown-indian-ocean/
+
   NASA (2024), Artemis programme. Available at: https://www.nasa.gov/humans-in-space/artemis/
+
+  NASASpaceflight (2024), SpaceX aces Flight 5, Flight 6 next.
+  Available at: https://www.nasaspaceflight.com/2024/10/spacex-aces-flight-5-flight-6/
 
   Next Spaceflight (2026), Starship. Available at: https://nextspaceflight.com/starship/
 
   Northeast Times (2026), SpaceX Plans to Catch Both Starship Stages on Its Next Flight.
   Available at: https://northeasttimes.com/2026/10/21/spacex-plans-to-catch-both-starship-stages-on-its-next-flight/
 
+  Space Q (2026), Starship Flight 15: SpaceX catches its ship, loses the booster.
+  Available at: https://spaceq.ca/starship-flight-15-ship-catch-booster-lost/
+
+  Space.com (2026), Starship Flight 13 and the softest splashdown ever.
+  Available at: https://space.com/space-exploration/launches-spacecraft/spacexs-starship-megarocket-makes-the-softest-splashdown-ever-after-launching-next-gen-starlink-satellites-in-flight-13-test-video
+
+  Space.com (2026), Starship Flight 14 orbital launch success.
+  Available at: https://space.com/space-exploration/launches-spacecraft/spacex-starship-megarocket-flight-14-orbital-launch-success
+
   Space.com (2024), SpaceX catches giant Starship booster with 'Chopsticks' on historic Flight 5 rocket launch and landing.
   Available at: https://www.space.com/spacex-starship-flight-5-launch-super-heavy-booster-catch-success-video
 
   SpaceX (2024), Starship. Available at: https://www.spacex.com/vehicles/starship/
+
+  The Gadgeteer (2026), SpaceX caught a Starship coming home from orbit.
+  Available at: https://the-gadgeteer.com/2026/11/15/spacex-caught-a-starship-coming-home-from-orbit/
+
+  Wikipedia (2026), SpaceX Starship. Available at: https://en.wikipedia.org/wiki/SpaceX_Starship
+
+  Wikipedia (2026), Starship flight test 6. Available at: https://en.wikipedia.org/wiki/Starship_flight_test_6
+
+  Wikipedia (2026), Starship flight test 7. Available at: https://en.wikipedia.org/wiki/Starship_flight_test_7
+
+  Wikipedia (2026), Starship flight test 8. Available at: https://en.wikipedia.org/wiki/Starship_flight_test_8
+
+  Wikipedia (2026), Starship flight test 12. Available at: https://en.wikipedia.org/wiki/Starship_flight_test_12
   </pre>
   </p>
 
@@ -583,11 +852,17 @@
     }
 
     function displayTotalWordCount() {
-      const IntroductionCount = displayWordCount("Introduction_InText");
-      const Analysis1Count = displayWordCount("Analysis_InText1");
-      const Analysis2Count = displayWordCount("Analysis_InText2");
+      // Sections after the Abstract and before the References
+      const sectionIds = [
+        "Introduction_InText",
+        "Analysis_InText1", "Analysis_InText2", "Analysis_InText3", "Analysis_InText4",
+        "Analysis_InText5", "Analysis_InText6", "Analysis_InText7"
+      ];
 
-      const totalWordCount = IntroductionCount + Analysis1Count + Analysis2Count;
+      let totalWordCount = 0;
+      sectionIds.forEach(function (id) {
+        totalWordCount += displayWordCount(id);
+      });
       document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
     }
 
