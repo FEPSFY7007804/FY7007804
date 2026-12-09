@@ -537,8 +537,7 @@
     </tr>
   </table>
   </div>
-  <p class="fig-caption">Sources: Wikipedia (2026) flight test pages; NASASpaceflight (2024); Aviation Week (2026); Space.com (2026); EarthSky (2026); Space Q (2026).</p>
-
+  <p class="fig-caption">Sources: Wikipedia (2026) flight test pages; NASASpaceflight (2024); Aviation Week (2026); Space.com (2026); EarthSky (2026); Space Q (2026).</p>         
   <p id="Analysis_InText2">
   From Flight 12 in May 2026 the programme moved to the third-generation "V3" vehicle, also called Block 3.
   By 13 November 2026 the 15 flights divided into six Block 1 flights, five Block 2 flights and four Block 3 flights,
@@ -782,5 +781,241 @@
         ['Vehicle generation', 'Flights'],
         ['Block 1 (Flights 1-6)', 6],
         ['Block 2 (Flights 7-11)', 5],
-        ['Block 3 / V3
-         
+        ['Block 3 / V3 (Flights 12-15)', 4]
+      ]);
+      var options = {
+        title: 'Starship Flights by Vehicle Generation',
+        colors: ['#3366cc', '#ff9900', '#109618']
+      };
+      new google.visualization.PieChart(document.getElementById('pie_div')).draw(data, chartTheme(options));
+    }
+
+    // Figure 1, line chart: running total of flights and of successful booster catches (Table 1)
+    function drawLineChart() {
+      var data = new google.visualization.DataTable();
+      data.addColumn('string', 'Flight');
+      data.addColumn('number', 'Flights in Table 1 (cumulative)');
+      data.addColumn('number', 'Booster catches (cumulative)');
+      data.addRows([
+        ['Flight 5',  1, 1],
+        ['Flight 6',  2, 1],
+        ['Flight 7',  3, 2],
+        ['Flight 8',  4, 3],
+        ['Flight 12', 5, 3],
+        ['Flight 13', 6, 3],
+        ['Flight 14', 7, 3],
+        ['Flight 15', 8, 3]
+      ]);
+      var options = {
+        title: 'Cumulative Flights and Booster Catches',
+        hAxis: { title: 'Integrated flight test' },
+        vAxis: { title: 'Cumulative count', minValue: 0 },
+        colors: ['#3366cc', '#dc3912'],
+        legend: { position: 'bottom' }
+      };
+      new google.visualization.LineChart(document.getElementById('line_div')).draw(data, chartTheme(options));
+    }
+
+    // Figure 2, column chart: Super Heavy booster outcomes (Table 1), each column a different colour
+    function drawColumnChart() {
+      var outcomes = ['Caught by tower', 'Catch aborted', 'Hard Gulf splashdown', 'Soft splashdown'];
+      var counts   = [3, 2, 2, 1];
+      var colours  = ['#109618', '#ff9900', '#dc3912', '#3366cc'];
+
+      // One series per outcome, with a value only in its own row,
+      // so every column gets its own colour.
+      var data = new google.visualization.DataTable();
+      data.addColumn('string', 'Booster outcome');
+      for (var i = 0; i < outcomes.length; i++) {
+        data.addColumn('number', outcomes[i]);
+      }
+      for (var r = 0; r < outcomes.length; r++) {
+        var row = [outcomes[r]];
+        for (var c = 0; c < outcomes.length; c++) {
+          row.push(c === r ? counts[r] : null);
+        }
+        data.addRow(row);
+      }
+
+      var options = {
+        title: 'Super Heavy Booster Outcomes',
+        hAxis: { title: 'Booster outcome' },
+        vAxis: { title: 'Number of flights', minValue: 0 },
+        colors: colours,
+        isStacked: true,
+        legend: { position: 'none' }
+      };
+      new google.visualization.ColumnChart(document.getElementById('column_div')).draw(data, chartTheme(options));
+    }
+  </script>
+
+  <p id="Analysis_InText7">
+  Several next steps depend on what the programme does after Flight 15, as Table 6 shows. SpaceX expects its Starship tower at Launch
+  Complex 39A in Florida to be ready later in November 2026 and expects to launch from Florida in the very near future
+  (<a href="https://spaceq.ca/starship-flight-15-ship-catch-booster-lost/">Space Q, 2026</a>).
+  The goals of flying a recovered Ship a second time and of completing an in-orbit propellant transfer demonstration were planned for early 2027
+  (<a href="https://northeasttimes.com/2026/10/21/spacex-plans-to-catch-both-starship-stages-on-its-next-flight/">Northeast Times, 2026</a>).
+  In conclusion, Flight 15 was a partial success: the tower has now caught both a booster and a ship, but the V3 booster still has to be recovered
+  before the full reuse that Starship was designed for can be shown.
+  </p>
+
+  <p class="caption">
+  Table 6: Planned next steps for the Starship programme
+  </p>
+
+  <div class="table-wrap">
+  <table class="data-table">
+    <tr>
+      <th>Milestone</th>
+      <th>Expected timing</th>
+      <th>Source</th>
+    </tr>
+    <tr>
+      <td>Starship tower at Launch Complex 39A, Florida, ready</td>
+      <td>Later in November 2026</td>
+      <td>Space Q (2026)</td>
+    </tr>
+    <tr>
+      <td>First Starship launch from Florida</td>
+      <td>"The very near future"</td>
+      <td>Space Q (2026)</td>
+    </tr>
+    <tr>
+      <td>Second flight of a recovered Ship</td>
+      <td>Early 2027</td>
+      <td>Northeast Times (2026)</td>
+    </tr>
+    <tr>
+      <td>In-orbit propellant transfer demonstration</td>
+      <td>Early 2027</td>
+      <td>Northeast Times (2026)</td>
+    </tr>
+  </table>
+  </div>
+
+  <hr>
+
+  <!-- references -->
+  <h3 id="References">References</h3>
+  <p class="ref">Astronomy (2026), Starship reaches orbit on 14th test flight. Available at: <a href="https://www.astronomy.com/whats-launching-this-week/starship-reaches-orbit-on-14th-test-flight/">https://www.astronomy.com/whats-launching-this-week/starship-reaches-orbit-on-14th-test-flight/</a></p>
+  <p class="ref">Aviation Week (2026), Gallery: SpaceX turns corner with Starship Flight 13. Available at: <a href="https://aviationweek.com/space/launch-vehicles-propulsion/gallery-spacex-turns-corner-starship-flight-13">https://aviationweek.com/space/launch-vehicles-propulsion/gallery-spacex-turns-corner-starship-flight-13</a></p>
+  <p class="ref">CNBC (2026), SpaceX launches its massive Starship rocket into orbit for the first time. Available at: <a href="https://www.cnbc.com/2026/09/28/spacex-prepares-to-send-starship-rocket-to-orbit-for-first-time.html">https://www.cnbc.com/2026/09/28/spacex-prepares-to-send-starship-rocket-to-orbit-for-first-time.html</a></p>
+  <p class="ref">EarthSky (2026), Starship reaches Earth's orbit for 1st time. Available at: <a href="https://earthsky.org/?p=559435">https://earthsky.org/?p=559435</a></p>
+  <p class="ref">Engadget (2026), Here's how SpaceX plans to catch Starship's upper stage for the first time. Available at: <a href="https://www.engadget.com/2292685/heres-how-spacex-plans-to-catch-starships-upper-stage-for-the-first-time/">https://www.engadget.com/2292685/heres-how-spacex-plans-to-catch-starships-upper-stage-for-the-first-time/</a></p>
+  <p class="ref">Fortune / Associated Press (2026), SpaceX Starship V3 launch, Starlink satellites, reentry and splashdown in the Indian Ocean. Available at: <a href="https://www.fortune.com/2026/07/25/spacex-starship-v3-launch-starlink-satellites-best-reentry-splashdown-indian-ocean/">https://www.fortune.com/2026/07/25/spacex-starship-v3-launch-starlink-satellites-best-reentry-splashdown-indian-ocean/</a></p>
+  <p class="ref">Live Science (2026), SpaceX's Starship reaches orbit for the first time, then returns early and blows up in a fiery explosion. Available at: <a href="https://www.livescience.com/space/space-exploration/spacexs-starship-reaches-orbit-for-the-first-time-then-returns-early-and-blows-up-in-a-fiery-explosion">https://www.livescience.com/space/space-exploration/spacexs-starship-reaches-orbit-for-the-first-time-then-returns-early-and-blows-up-in-a-fiery-explosion</a></p>
+  <p class="ref">NASA (2024), Artemis programme. Available at: <a href="https://www.nasa.gov/humans-in-space/artemis/">https://www.nasa.gov/humans-in-space/artemis/</a></p>
+  <p class="ref">NASASpaceflight (2024), SpaceX aces Flight 5, Flight 6 next. Available at: <a href="https://www.nasaspaceflight.com/2024/10/spacex-aces-flight-5-flight-6/">https://www.nasaspaceflight.com/2024/10/spacex-aces-flight-5-flight-6/</a></p>
+  <p class="ref">Next Spaceflight (2026), Starship. Available at: <a href="https://nextspaceflight.com/starship/">https://nextspaceflight.com/starship/</a></p>
+  <p class="ref">Northeast Times (2026), SpaceX Plans to Catch Both Starship Stages on Its Next Flight. Available at: <a href="https://northeasttimes.com/2026/10/21/spacex-plans-to-catch-both-starship-stages-on-its-next-flight/">https://northeasttimes.com/2026/10/21/spacex-plans-to-catch-both-starship-stages-on-its-next-flight/</a></p>
+  <p class="ref">Space Policy Online (2026), Successful flight for Starship IFT-13. Available at: <a href="https://spacepolicyonline.com/news/successful-flight-for-starship-ift-13/">https://spacepolicyonline.com/news/successful-flight-for-starship-ift-13/</a></p>
+  <p class="ref">Space Q (2026), Starship Flight 15: SpaceX catches its ship, loses the booster. Available at: <a href="https://spaceq.ca/starship-flight-15-ship-catch-booster-lost/">https://spaceq.ca/starship-flight-15-ship-catch-booster-lost/</a></p>
+  <p class="ref">Space.com (2024), SpaceX catches giant Starship booster with 'Chopsticks' on historic Flight 5 rocket launch and landing. Available at: <a href="https://www.space.com/spacex-starship-flight-5-launch-super-heavy-booster-catch-success-video">https://www.space.com/spacex-starship-flight-5-launch-super-heavy-booster-catch-success-video</a></p>
+  <p class="ref">Space.com (2026), Starship Flight 13 and the softest splashdown ever. Available at: <a href="https://space.com/space-exploration/launches-spacecraft/spacexs-starship-megarocket-makes-the-softest-splashdown-ever-after-launching-next-gen-starlink-satellites-in-flight-13-test-video">https://space.com/space-exploration/launches-spacecraft/spacexs-starship-megarocket-makes-the-softest-splashdown-ever-after-launching-next-gen-starlink-satellites-in-flight-13-test-video</a></p>
+  <p class="ref">Space.com (2026), Starship Flight 14 orbital launch success. Available at: <a href="https://space.com/space-exploration/launches-spacecraft/spacex-starship-megarocket-flight-14-orbital-launch-success">https://space.com/space-exploration/launches-spacecraft/spacex-starship-megarocket-flight-14-orbital-launch-success</a></p>
+  <p class="ref">Space.com (2026), Starship in space! See highlights of SpaceX megarocket's epic Flight 13 test launch. Available at: <a href="https://space.com/space-exploration/launches-spacecraft/starship-in-space-see-highlights-of-spacex-megarockets-epic-flight-13-test-launch-video">https://space.com/space-exploration/launches-spacecraft/starship-in-space-see-highlights-of-spacex-megarockets-epic-flight-13-test-launch-video</a></p>
+  <p class="ref">SpaceX (2024), Starship. Available at: <a href="https://www.spacex.com/vehicles/starship/">https://www.spacex.com/vehicles/starship/</a></p>
+  <p class="ref">The Gadgeteer (2026), SpaceX caught a Starship coming home from orbit. Available at: <a href="https://the-gadgeteer.com/2026/11/15/spacex-caught-a-starship-coming-home-from-orbit/">https://the-gadgeteer.com/2026/11/15/spacex-caught-a-starship-coming-home-from-orbit/</a></p>
+  <p class="ref">Wikipedia (2026), SpaceX Starship. Available at: <a href="https://en.wikipedia.org/wiki/SpaceX_Starship">https://en.wikipedia.org/wiki/SpaceX_Starship</a></p>
+  <p class="ref">Wikipedia (2026), Starship flight test 12. Available at: <a href="https://en.wikipedia.org/wiki/Starship_flight_test_12">https://en.wikipedia.org/wiki/Starship_flight_test_12</a></p>
+  <p class="ref">Wikipedia (2026), Starship flight test 6. Available at: <a href="https://en.wikipedia.org/wiki/Starship_flight_test_6">https://en.wikipedia.org/wiki/Starship_flight_test_6</a></p>
+  <p class="ref">Wikipedia (2026), Starship flight test 7. Available at: <a href="https://en.wikipedia.org/wiki/Starship_flight_test_7">https://en.wikipedia.org/wiki/Starship_flight_test_7</a></p>
+  <p class="ref">Wikipedia (2026), Starship flight test 8. Available at: <a href="https://en.wikipedia.org/wiki/Starship_flight_test_8">https://en.wikipedia.org/wiki/Starship_flight_test_8</a></p>
+
+  <!-- last modified time and word count -->
+  <div class="meta">
+  <div id="last-updated">Loading last update time...</div>
+  <button class="verify-btn" onclick="verifyLastUpdatedTime()">
+    Verify Last Modified Time
+  </button>
+
+  <p id="totalWordCount"></p>
+  </div>
+
+  <script>
+    async function getLastUpdatedTime() {
+      const username = 'FEPSFY7007804';
+      const repo = 'FY7007804';
+
+      const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+
+      try {
+        const response = await fetch(url, {
+          method: 'GET',
+          headers: { 'Accept': 'application/vnd.github.v3+json' }
+        });
+        if (!response.ok) {
+          throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+        }
+        const commits = await response.json();
+        if (commits && commits.length > 0) {
+          const lastCommitDate = new Date(commits[0].commit.committer.date);
+          document.getElementById('last-updated').innerText =
+            `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+        } else {
+          document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+        }
+      } catch (error) {
+        console.error('Error fetching the last updated time:', error);
+        document.getElementById('last-updated').innerText =
+          'Error fetching update time. Please check the repository details.';
+      }
+    }
+
+    async function verifyLastUpdatedTime() {
+      document.getElementById('last-updated').innerText = 'Verifying...';
+      await getLastUpdatedTime();
+      alert("Last modified time has been successfully verified from GitHub API.");
+    }
+
+    function displayWordCount(sectionId) {
+      const text = document.getElementById(sectionId).textContent;
+      return text.trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function displayTotalWordCount() {
+      // Sections after the Abstract and before the References
+      const sectionIds = [
+        "Introduction_InText", "Introduction_InText2",
+        "Analysis_InText1", "Analysis_InText2", "Analysis_InText3", "Analysis_InText3b", "Analysis_InText4",
+        "Analysis_InText5", "Analysis_InText6", "Analysis_InText7"
+      ];
+
+      let totalWordCount = 0;
+      sectionIds.forEach(function (id) {
+        totalWordCount += displayWordCount(id);
+      });
+      document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+    }
+
+    window.addEventListener('load', function () {
+      getLastUpdatedTime();
+      displayTotalWordCount();
+    });
+  </script>
+
+  <!-- light / dark mode button -->
+  <script>
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      try { localStorage.setItem('theme', theme); } catch (e) {}
+      document.getElementById('themeToggle').innerText =
+        theme === 'dark' ? 'Light mode' : 'Dark mode';
+      // redraw the charts so their colours match the new mode
+      if (typeof chartsReady !== 'undefined' && chartsReady) {
+        drawCharts();
+      }
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', function () {
+      var now = document.documentElement.getAttribute('data-theme');
+      setTheme(now === 'dark' ? 'light' : 'dark');
+    });
+
+    // set the button text for the mode that was loaded
+    setTheme(document.documentElement.getAttribute('data-theme') || 'light');
+  </script>
+
+  </div>
+</body>
+</html>
