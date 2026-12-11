@@ -612,26 +612,18 @@
       await getLastUpdatedTime();
       alert("Last modified time has been successfully verified from GitHub API.");
     }
-    function displayWordCount(sectionId) {
-      const text = document.getElementById(sectionId).textContent;
-      return text.trim().split(/\s+/).filter(Boolean).length;
-    }
     function displayTotalWordCount() {
-      // Sections after the Abstract and before the References
-      const sectionIds = [
-        "Introduction_InText", "Introduction_InText2",
-        "Analysis_InText1", "Analysis_InText2", "Analysis_InText3", "Analysis_InText3b", "Analysis_InText4",
-        "Analysis_InText5", "Analysis_InText6", "Analysis_InText7"
-      ];
+      // every paragraph between the Abstract and the References
+      const sections = document.querySelectorAll('[id^="Introduction_InText"], [id^="Analysis_InText"]');
       let totalWordCount = 0;
-      sectionIds.forEach(function (id) {
-        totalWordCount += displayWordCount(id);
+      sections.forEach(function (section) {
+        totalWordCount += section.textContent.trim().split(/\s+/).filter(Boolean).length;
       });
       document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
     }
     window.addEventListener('load', function () {
+      try { displayTotalWordCount(); } catch (e) { console.error(e); }
       getLastUpdatedTime();
-      displayTotalWordCount();
     });
   </script>
   <!-- light / dark mode button -->
